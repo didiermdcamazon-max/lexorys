@@ -3,205 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LEXORYS — Law Without Borders. Plateforme internationale premium d'information juridique, réglementaire et judiciaire. Madagascar, France, Monaco, Maroc, Suisse, Luxembourg, International.">
-  <meta name="theme-color" content="#0B1F3B">
-  <link rel="manifest" href="manifest.json">
-  <meta property="og:title" content="LEXORYS — Law Without Borders">
-  <meta property="og:description" content="Le droit sans frontières. Information juridique premium.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="images/a9eb2e02-41d7-4db5-b309-491f5c6e2414.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/design-system.css" />
-  <link rel="stylesheet" href="css/styles.css">
+  <title>LEXORYS — Le portail juridique et géopolitique international</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3B;
+      --navy-dark: #07192E;
+      --gold: #C9A227;
+      --gold-light: #E8C547;
+      --white: #FFFFFF;
+      --off-white: #F8F6F2;
+      --text: #1A1A1A;
+      --muted: #6B7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text); }
+    a { text-decoration: none; color: inherit; }
+    .top-bar { background: var(--navy-dark); color: white; font-size: 12px; padding: 8px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .top-bar-right { display: flex; gap: 20px; align-items: center; }
+    .top-bar-right a:hover { color: var(--gold); }
+    .header { background: white; padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-text { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); }
+    .logo-sub { font-size: 11px; color: var(--muted); }
+    .nav { display: flex; gap: 28px; align-items: center; font-weight: 500; }
+    .nav a.active { background: var(--gold); color: white; padding: 6px 16px; border-radius: 4px; }
+    .hero-section { padding: 24px 40px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 16px; }
+    .hero-main { position: relative; height: 420px; border-radius: 12px; overflow: hidden; }
+    .hero-main img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,31,59,0.85) 0%, transparent 100%); color: white; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+    .badge { background: #C8102E; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+    .hero-overlay h1 { font-family: 'Playfair Display', serif; font-size: 42px; line-height: 1.15; margin: 16px 0; max-width: 70%; }
+    .btn-outline { border: 2px solid var(--gold); color: white; padding: 10px 20px; border-radius: 6px; font-weight: 600; }
+    .hero-side { display: flex; flex-direction: column; gap: 12px; }
+    .side-card { position: relative; height: 132px; border-radius: 10px; overflow: hidden; }
+    .side-card img { width: 100%; height: 100%; object-fit: cover; }
+    .side-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.7) 100%); color: white; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .actualites { padding: 40px; }
+    .section-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .section-header h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); }
+    .cards-grid { display: grid; grid-template-columns: 1fr 280px; gap: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card img { width: 100%; height: 140px; object-fit: cover; }
+    .card-body { padding: 14px; }
+    .card-tag { background: var(--gold); color: white; font-size: 11px; padding: 3px 8px; border-radius: 3px; }
+    .dossiers { background: var(--navy); color: white; border-radius: 12px; padding: 20px; }
+    .btn-gold { background: var(--gold); color: var(--navy); padding: 10px 16px; border-radius: 6px; font-weight: 700; text-align: center; display: block; margin-top: 16px; }
+  </style>
 </head>
 <body>
-  <!-- LIVE LEGAL ALERTS -->
-  <div class="alerts-bar">
-    <div class="alerts-label">LIVE LEGAL ALERTS</div>
-    <div class="alerts-scroll">
-      <span>EU AI Act Compliance Deadlines: What In-House Counsel Need to Know</span>
-      <span>US DOJ Charges Former Executive in Extraterritorial Bribery Probe</span>
-      <span>Global Courts Escalate Scrutiny on Cross-Border Mergers and Antitrust Risk</span>
-      <span>SEC Finalizes Climate Disclosure Rules After Lengthy Review</span>
+  <div class="top-bar">
+    <div>🌐 Le portail juridique et géopolitique international</div>
+    <div class="top-bar-right">
+      <a href="#">Newsletters</a>
+      <a href="#">À propos</a>
+      <a href="#">Contact</a>
     </div>
   </div>
-
-  <!-- HEADER -->
   <header class="header">
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <img src="images/a1b69261-c7b6-433f-bafb-70c72f92f2fe.jpg" alt="LEXORYS">
-      </a>
-      <nav class="nav-main">
-        <a href="international-law.html">International Law</a>
-        <a href="regulation.html">Regulation</a>
-        <a href="enforcement.html">Enforcement</a>
-        <a href="transactions.html">Transactions</a>
-        <a href="courts.html">Courts</a>
-        <a href="investigations.html">Investigations</a>
-        <a href="analysis.html">Analysis</a>
-      </nav>
-      <div class="header-right">
-        <select class="edition-select">
-          <option>Global Edition</option>
-          <option>Madagascar</option>
-          <option>France</option>
-          <option>Monaco</option>
-          <option>Maroc</option>
-          <option>Suisse</option>
-          <option>Luxembourg</option>
-        </select>
-        <input type="search" placeholder="Search LEXORYS..." class="search">
-        <a href="account.html" class="signin">Sign In</a>
-        <div class="lang-toggle">
-          <button class="lang active" data-lang="en">EN</button>
-          <button class="lang" data-lang="fr">FR</button>
-        </div>
+    <div class="logo">
+      <div style="font-size:28px;">⚖️</div>
+      <div>
+        <div class="logo-text">LEXORYS</div>
+        <div class="logo-sub">Law Without Borders / Le droit sans frontières</div>
       </div>
     </div>
+    <nav class="nav">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="#">Actualités</a>
+      <a href="analysis.html">Analyses</a>
+      <a href="courts.html">Jurisprudence</a>
+      <a href="#">Dossiers</a>
+      <a href="library.html">Législation</a>
+      <a href="#">Ressources</a>
+    </nav>
+    <div>FR | EN</div>
   </header>
-
-  <!-- MAIN CONTENT -->
-  <main class="main">
-    <!-- TOP ROW: Priorités | Hero | Daily Brief -->
-    <div class="top-row">
-      <aside class="top-legal">
-        <h2>TOP LEGAL DEVELOPMENTS</h2>
-        <article>
-          <div class="cat">EU COURT OF JUSTICE</div>
-          <h3>EU Court rules on GDPR safety-to-risk disagreement in fraud cases</h3>
-          <p>May 22, 2025 • 4 min read</p>
-          <img src="images/77e5e75a-7cbf-449e-8c56-0b8e9e29f312.jpg" alt="">
-        </article>
-        <article>
-          <div class="cat">US SUPREME COURT</div>
-          <h3>Justices rule SEC's ability to seek disgorgement in fraud cases</h3>
-          <p>May 20, 2025 • 3 min read</p>
-          <img src="images/62b4c0ed-6a7f-4217-8266-0084178be881.jpg" alt="">
-        </article>
-        <article>
-          <div class="cat">UK SANCTIONS</div>
-          <h3>New UK sanctions target Russian banks, energy executives and defense firms</h3>
-          <p>May 18, 2025 • 5 min read</p>
-          <img src="images/77e5e75a-7cbf-449e-8c56-0b8e9e29f312.jpg" alt="">
-        </article>
-        <a href="#" class="view-all">View all</a>
-      </aside>
-
-      <section class="hero">
-        <img src="images/62b4c0ed-6a7f-4217-8266-0084178be881.jpg" alt="Hero" class="hero-img">
-        <div class="hero-overlay">
-          <div class="hero-cat">EXCLUSIVE ANALYSIS</div>
-          <h1>Global Courts Escalate Scrutiny on Cross-Border Mergers and Antitrust Risk</h1>
-          <p>Regulators are increasingly unwinding deals and imposing remedies across jurisdictions. What this means for M&A strategy.</p>
-          <a href="#" class="cta">READ THE FULL ANALYSIS →</a>
-        </div>
-        <div class="hero-meta">By Sarah Thompson and James McGregor • May 25, 2025 • 8 min read</div>
-      </section>
-
-      <aside class="daily-brief">
-        <div class="brief-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
-            <polyline points="10 9 9 9 8 9"/>
-          </svg>
-        </div>
-        <h2>LEXORYS DAILY BRIEF</h2>
-        <p>Top legal and regulatory news, curated every morning.</p>
-        <button class="btn-gold">SUBSCRIBE NOW</button>
-        <a href="#" class="learn-more">Learn more about LEXORYS Intelligence</a>
-      </aside>
-    </div>
-
-    <!-- SECOND ROW: 4 Cards + Intelligence -->
-    <div class="second-row">
-      <article class="card">
-        <div class="card-cat">ENFORCEMENT</div>
-        <h3>US DOJ Charges Former Executive in Extraterritorial Bribery Probe</h3>
-        <p>Case underscores expanding reach of FCPA to foreign officials and intermediaries.</p>
-        <img src="images/77e5e75a-7cbf-449e-8c56-0b8e9e29f312.jpg" alt="">
-        <div class="card-meta">May 24, 2025 • 5 min read</div>
-      </article>
-      <article class="card">
-        <div class="card-cat">REGULATION</div>
-        <h3>EU AI Act Compliance Deadlines: What In-House Counsel Need to Know</h3>
-        <p>Phased obligations begin May 2025. Key requirements and risk assessment steps.</p>
-        <img src="images/62b4c0ed-6a7f-4217-8266-0084178be881.jpg" alt="">
-        <div class="card-meta">May 23, 2025 • 6 min read</div>
-      </article>
-      <article class="card">
-        <div class="card-cat">CAPITAL MARKETS</div>
-        <h3>SEC Finalizes Climate Disclosure Rules After Lengthy Review</h3>
-        <p>Public companies face new scope 1 and 2 emissions disclosure requirements.</p>
-        <img src="images/77e5e75a-7cbf-449e-8c56-0b8e9e29f312.jpg" alt="">
-        <div class="card-meta">May 22, 2025 • 4 min read</div>
-      </article>
-      <article class="card">
-        <div class="card-cat">INVESTIGATIONS</div>
-        <h3>Parallel Probes: Navigating Multi-Agency Enforcement Actions</h3>
-        <p>Practical guidance for companies facing simultaneous regulatory scrutiny.</p>
-        <img src="images/62b4c0ed-6a7f-4217-8266-0084178be881.jpg" alt="">
-        <div class="card-meta">May 21, 2025 • 7 min read</div>
-      </article>
-      <aside class="intelligence">
-        <div class="globe">🌐</div>
-        <h2>GLOBAL LEGAL INTELLIGENCE</h2>
-        <p>Couverture en cours de construction.</p>
-        <p>Madagascar • France • Monaco • Maroc • Suisse • Luxembourg • International</p>
-        <button class="btn-outline">EXPLORE COVERAGE MAP →</button>
-      </aside>
-    </div>
-
-    <!-- LATEST ALERTS -->
-    <section class="latest-alerts">
-      <h2>LATEST ALERTS</h2>
-      <div class="alerts-grid">
-        <div class="alert-item">
-          <div class="alert-date">May 26, 2025</div>
-          <div class="alert-cat">ENFORCEMENT</div>
-          <p>Brazil CADE blocks acquisition in payments sector</p>
-        </div>
-        <div class="alert-item">
-          <div class="alert-date">May 26, 2025</div>
-          <div class="alert-cat">SANCTIONS</div>
-          <p>Canada expands sanctions on Belarusian officials</p>
-        </div>
-        <div class="alert-item">
-          <div class="alert-date">May 25, 2025</div>
-          <div class="alert-cat">DATA PRIVACY</div>
-          <p>China releases draft cross-border data rules</p>
-        </div>
-        <div class="alert-item">
-          <div class="alert-date">May 25, 2025</div>
-          <div class="alert-cat">LITIGATION</div>
-          <p>Australian court certifies class action in securities case</p>
-        </div>
+  <section class="hero-section">
+    <div class="hero-main">
+      <img src="images/refonte/gavel.jpg" alt="Hero">
+      <div class="hero-overlay">
+        <span class="badge">À LA UNE</span>
+        <h1>Cour internationale de Justice : les nouveaux équilibres du droit international</h1>
+        <p>Entre tensions géopolitiques et respect du droit, la CIJ redéfinit les contours de la justice internationale.</p>
+        <div>8 décembre 2026 | Analyse</div>
+        <a href="#" class="btn-outline">Lire l'analyse →</a>
       </div>
-      <a href="#" class="view-all">View All Alerts →</a>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>LEXORYS — Law Without Borders</div>
-      <div>© 2026 LEXORYS. All rights reserved. | Madagascar • France • Monaco • Maroc • Suisse • Luxembourg • International</div>
     </div>
-  </footer>
-
-  <!-- Mobile bottom nav -->
-  <nav class="mobile-nav">
-    <a href="index.html">Accueil</a>
-    <a href="library.html">Droit</a>
-    <a href="#">Recherche</a>
-    <a href="#">Alertes</a>
-    <a href="account.html">Compte</a>
-  </nav>
-
-  <script src="js/api.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+    <div class="hero-side">
+      <article class="side-card"><img src="images/refonte/facade.png" alt=""><div class="side-overlay"><span class="badge">Commerce international</span><h3>OMC : vers une réforme des règles du commerce mondial</h3></div></article>
+      <article class="side-card"><img src="images/refonte/paris.png" alt=""><div class="side-overlay"><span class="badge">Union européenne</span><h3>UE : un nouveau cadre juridique pour l'IA</h3></div></article>
+      <article class="side-card"><img src="images/refonte/bureau.png" alt=""><div class="side-overlay"><span class="badge">Océan Indien</span><h3>Coopération régionale : un nouvel élan Madagascar – La Réunion</h3></div></article>
+    </div>
+  </section>
+  <section class="actualites">
+    <div class="section-header"><h2>Actualités juridiques et internationales</h2><a href="#">Voir toutes les actualités →</a></div>
+    <div class="cards-grid">
+      <div class="cards">
+        <article class="card"><img src="images/refonte/gavel.jpg" alt=""><div class="card-body"><span class="card-tag">Justice</span><h3>Droits fondamentaux : de nouvelles avancées en Europe</h3></div></article>
+        <article class="card"><img src="images/refonte/handshake.png" alt=""><div class="card-body"><span class="card-tag">Arbitrage</span><h3>Arbitrage international : la dynamique africaine se renforce</h3></div></article>
+        <article class="card"><img src="images/refonte/bureau.png" alt=""><div class="card-body"><span class="card-tag">Numérique</span><h3>Protection des données : les obligations applicables en 2026</h3></div></article>
+        <article class="card"><img src="images/refonte/paris.png" alt=""><div class="card-body"><span class="card-tag">Madagascar</span><h3>Investissement : le cadre légal se modernise à Madagascar</h3></div></article>
+      </div>
+      <aside class="dossiers">
+        <h3>Dossiers à la une</h3>
+        <div>Droit des affaires</div>
+        <div>Migration & Visas</div>
+        <div>Conformité & Lutte anti-blanchiment</div>
+        <a href="#" class="btn-gold">Tous les dossiers →</a>
+      </aside>
+    </div>
+  </section>
 </body>
 </html>
