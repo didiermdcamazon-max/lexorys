@@ -1,58 +1,58 @@
-// LEXORYS — Service Worker (cache offline)
+// LEXORYS — Service Worker configuré (Workbox)
 
-const CACHE_NAME = "lexorys-offline-v1";
-const OFFLINE_URL = "/offline.html";
+importScripts("https://storage.googleapis.com/workbox-cdn/releases/7.0.0/workbox-sw.js");
 
-const PRECACHE = [
-  "/",
-  "/index.html",
-  "/actualites.html",
-  "/analyses.html",
-  "/jurisprudence.html",
-  "/dossiers.html",
-  "/legislation.html",
-  "/ressources.html",
-  "/offline.html",
-  "/js/i18n.js",
-  "/js/ip-detect.js",
-  "/js/fallbacks.js",
-  "/js/app-operational.js",
-  "/js/sw-register.js",
-  "/js/network-errors.js",
-  "/js/advanced-filters.js",
-  "/js/alerts-ui.js"
-];
+if (workbox) {
+  workbox.setConfig({ debug: false });
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting())
+  workbox.precaching.precacheAndRoute([
+    { url: "/", revision: "2" },
+    { url: "/index.html", revision: "2" },
+    { url: "/actualites.html", revision: "2" },
+    { url: "/analyses.html", revision: "2" },
+    { url: "/jurisprudence.html", revision: "2" },
+    { url: "/dossiers.html", revision: "2" },
+    { url: "/legislation.html", revision: "2" },
+    { url: "/ressources.html", revision: "2" },
+    { url: "/offline.html", revision: "2" }
+  ]);
+
+  workbox.routing.registerRoute(
+    ({ request }) => request.destination === "document",
+    new workbox.strategies.NetworkFirst({
+      cacheName: "lexorys-pages",
+      plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 7 * 24 * 60 * 60 })]
+    })
   );
-});
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+  workbox.routing.registerRoute(
+    ({ request }) => ["script", "style"].includes(request.destination),
+    new workbox.strategies.StaleWhileRevalidate({ cacheName: "lexorys-assets" })
   );
-});
 
-self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match(OFFLINE_URL))
-      )
+  workbox.routing.registerRoute(
+    ({ request }) => request.destination === "image",
+    new workbox.strategies.CacheFirst({
+      cacheName: "lexorys-images",
+      plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 80, maxAgeSeconds: 30 * 24 * 60 * 60 })]
+    })
   );
-});
+
+  workbox.routing.setCatchHandler(async ({ event }) => {
+    if (event.request.destination === "document") {
+      return caches.match("/offline.html");
+    }
+    return Response.error();
+  });
+
+  self.addEventListener("message", (event) => {
+    if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  });
+
+  self.addEventListener("activate", (event) => {
+    event.waitUntil(self.clients.claim());
+  });
+
+} else {
+  console.warn("Workbox non chargé");
+}
