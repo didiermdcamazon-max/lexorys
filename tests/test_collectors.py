@@ -1,12 +1,16 @@
 """
-LEXORYS — Tests unitaires des collecteurs juridiques
+LEXORYS — Tests unitaires optimisés des collecteurs juridiques
 """
 
 import unittest
 from services.collectors.france_legifrance import FranceLegifranceCollector
 from services.collectors.luxembourg_legilux import LuxembourgLegiluxCollector
 from services.collectors.switzerland_fedlex import SwitzerlandFedlexCollector
-from services.collectors.html_pdf_collectors import MadagascarCNLEGISCollector
+from services.collectors.html_pdf_collectors import (
+    MadagascarCNLEGISCollector,
+    MonacoJournalCollector,
+    MoroccoSGGCollector
+)
 from services.collectors.router import SecureLegalRouter
 
 
@@ -14,76 +18,108 @@ class TestFranceCollector(unittest.TestCase):
     def setUp(self):
         self.collector = FranceLegifranceCollector()
 
-    def test_collect_returns_payload(self):
+    def test_collect_structure(self):
         result = self.collector.collect("code de commerce")
         self.assertEqual(result["jurisdiction"], "FR")
         self.assertEqual(result["method"], "piste_oauth2")
-        self.assertIn("search_payload", result)
         self.assertTrue(result["auth_required"])
+        self.assertIn("search_payload", result)
+        self.assertIn("sha256", result)
 
-    def test_oauth_request_structure(self):
-        req = self.collector.get_oauth_token_request(sandbox=True)
-        self.assertIn("sandbox-oauth", req["url"])
-        self.assertEqual(req["data"]["grant_type"], "client_credentials")
+    def test_oauth_sandbox_vs_prod(self):
+        sandbox = self.collector.get_oauth_token_request(sandbox=True)
+        prod = self.collector.get_oauth_token_request(sandbox=False)
+        self.assertIn("sandbox-oauth", sandbox["url"])
+        self.assertIn("oauth.piste.gouv.fr", prod["url"])
+        self.assertEqual(sandbox["data"]["grant_type"], "client_credentials")
 
-    def test_search_payload(self):
-        payload = self.collector.build_search_payload("RGPD")
+    def test_search_payload_content(self):
+        payload = self.collector.build_search_payload("RGPD", fond="LEGI")
         self.assertEqual(payload["fond"], "LEGI")
-        self.assertIn("recherche", payload)
+        self.assertEqual(payload["recherche"]["pageSize"], 10)
+        self.assertIn("RGPD", str(payload))
+
+    def test_article_payload(self):
+        payload = self.collector.get_article_payload("LEGIARTI000006900000")
+        self.assertIn("getArticle", payload["endpoint"])
+        self.assertEqual(payload["body"]["id"], "LEGIARTI000006900000")
 
 
 class TestLuxembourgCollector(unittest.TestCase):
     def setUp(self):
         self.collector = LuxembourgLegiluxCollector()
 
-    def test_search_by_title(self):
-        query = self.collector.search_by_title("données")
-        self.assertIn("PREFIX eli:", query)
-        self.assertIn("données", query)
+    def test_search_by_title_contains_term(self):
+        query = self.collector.search_by_title("données personnelles")
+        self.assertIn("données personnelles", query)
         self.assertIn("LIMIT 20", query)
+        self.assertIn("PREFIX eli:", query)
 
-    def test_recent_acts(self):
-        query = self.collector.recent_acts(5)
+    def test_search_by_type(self):
+        query = self.collector.search_by_type("règlement")
+        self.assertIn("règlement", query.lower())
+
+    def test_recent_acts_limit(self):
+        query = self.collector.recent_acts(3)
+        self.assertIn("LIMIT 3", query)
         self.assertIn("ORDER BY DESC(?date)", query)
-        self.assertIn("LIMIT 5", query)
 
 
 class TestSwitzerlandCollector(unittest.TestCase):
     def setUp(self):
         self.collector = SwitzerlandFedlexCollector()
 
-    def test_search_by_title_lang(self):
+    def test_search_by_title_language(self):
         query = self.collector.search_by_title("protection", lang="FRA")
         self.assertIn("FRA", query)
         self.assertIn("jolux:Consolidation", query)
 
+    def test_in_force(self):
+        query = self.collector.in_force_consolidations(5)
+        self.assertIn("dateApplicability", query)
+        self.assertIn("LIMIT 5", query)
 
-class TestMadagascarCollector(unittest.TestCase):
-    def test_collect(self):
-        collector = MadagascarCNLEGISCollector()
-        result = collector.collect("loi 94-036")
-        self.assertEqual(result["jurisdiction"], "MG")
-        self.assertIn("wayback", result["method"])
+
+class TestHTMLPDFCollectors(unittest.TestCase):
+    def test_madagascar(self):
+        c = MadagascarCNLEGISCollector()
+        r = c.collect("loi")
+        self.assertEqual(r["jurisdiction"], "MG")
+        self.assertIn("wayback", r["method"])
+
+    def test_monaco(self):
+        c = MonacoJournalCollector()
+        r = c.collect("loi")
+        self.assertEqual(r["jurisdiction"], "MC")
+
+    def test_morocco(self):
+        c = MoroccoSGGCollector()
+        r = c.collect("dahir")
+        self.assertEqual(r["jurisdiction"], "MA")
+        self.assertEqual(r["method"], "pdf")
 
 
 class TestRouter(unittest.TestCase):
     def setUp(self):
         self.router = SecureLegalRouter()
 
-    def test_route_france(self):
-        result = self.router.collect("FR", "test")
-        self.assertEqual(result["jurisdiction"], "FR")
+    def test_route_all_supported(self):
+        for code in ["FR", "LU", "CH", "MG", "MC", "MA"]:
+            with self.subTest(code=code):
+                result = self.router.collect(code, "test")
+                self.assertEqual(result["jurisdiction"], code)
+                self.assertNotIn("error", result)
 
-    def test_route_unknown(self):
-        result = self.router.collect("XX", "test")
+    def test_route_unknown_case_insensitive(self):
+        result = self.router.collect("xx", "test")
         self.assertIn("error", result)
 
-    def test_quarantine(self):
-        result = self.router.quarantine_payload("MG", "test")
-        self.assertTrue(result["quarantine"])
-        self.assertTrue(result["requires_human_review"])
-        self.assertFalse(result["redistribution_allowed"])
+    def test_quarantine_flags(self):
+        result = self.router.quarantine_payload("FR", "test")
+        self.assertTrue(result.get("quarantine"))
+        self.assertTrue(result.get("requires_human_review"))
+        self.assertFalse(result.get("redistribution_allowed"))
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main(verbosity=2)
