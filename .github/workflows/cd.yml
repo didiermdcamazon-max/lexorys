@@ -1,0 +1,36 @@
+name: LEXORYS CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    needs: []  # can be linked to CI later
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Prepare static site
+      run: |
+        mkdir -p deploy
+        cp -r *.html css js images manifest.json deploy/ 2>/dev/null || true
+        cp -r css js images deploy/ 2>/dev/null || true
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./deploy
+        publish_branch: gh-pages
+
+    # Alternative Vercel (uncomment and add VERCEL_TOKEN secret)
+    # - name: Deploy to Vercel
+    #   uses: amondnet/vercel-action@v25
+    #   with:
+    #     vercel-token: ${{ secrets.VERCEL_TOKEN }}
+    #     vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+    #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+    #     working-directory: ./
