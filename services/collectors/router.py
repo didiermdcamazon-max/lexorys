@@ -12,6 +12,7 @@ from .html_pdf_collectors import (
     MonacoJournalCollector,
     MoroccoSGGCollector
 )
+from .jurisprudence_multi import MultiCountryJurisprudenceCollector
 
 
 class SecureLegalRouter:
@@ -24,6 +25,7 @@ class SecureLegalRouter:
             "MC": MonacoJournalCollector(),
             "MA": MoroccoSGGCollector()
         }
+        self.jurisprudence = MultiCountryJurisprudenceCollector()
 
     def collect(self, jurisdiction: str, query: str, metadata: Optional[Dict] = None) -> Dict[str, Any]:
         code = jurisdiction.upper()[:2]
@@ -31,6 +33,14 @@ class SecureLegalRouter:
         if not collector:
             return {"error": f"Juridiction non supportée : {code}", "status": "rejected"}
         return collector.collect(query, metadata)
+
+    def collect_jurisprudence(self, country: str, query: str) -> Dict[str, Any]:
+        """Routage automatique vers la source jurisprudence du pays."""
+        return self.jurisprudence.search_by_country(country, query)
+
+    def collect_all_jurisprudence(self, query: str) -> Dict[str, Any]:
+        """Collecte jurisprudence sur les 6 pays."""
+        return self.jurisprudence.search_all(query)
 
     def quarantine_payload(self, jurisdiction: str, query: str) -> Dict[str, Any]:
         result = self.collect(jurisdiction, query)
