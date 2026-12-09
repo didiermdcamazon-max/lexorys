@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Connexion — LEXORYS Admin</title></head>
+<body style="font-family:sans-serif;background:#F4F1EA;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
+  <div style="background:white;padding:40px;border-radius:12px;text-align:center;">
+    <h1 style="color:#0B1F3B;">LEXORYS</h1>
+    <p>Connexion administrateur</p>
+    <button onclick="LEXORYS_OAUTH.startOAuth('google')" style="width:100%;padding:12px;margin:8px 0;">Continuer avec Google</button>
+    <button onclick="LEXORYS_OAUTH.startOAuth('github')" style="width:100%;padding:12px;margin:8px 0;background:#24292e;color:white;border:none;">Continuer avec GitHub</button>
+  </div>
+  <script src="../js/oauth.js"></script>
+</body>
+</html>
